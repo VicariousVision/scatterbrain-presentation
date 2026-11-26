@@ -1,0 +1,773 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ============================================================
+% DSC4830 FINAL RESEARCH PROJECT ORAL PRESENTATION TEMPLATE
+% University of South Africa (UNISA) | CEMS| Department of Decision Sciences
+% Students: replace all text in [square brackets] and delete
+% instructional text before the final presentation.
+% ============================================================
+
+% ---------- Core packages ----------
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,array,colortbl}
+\usepackage{graphicx}
+\usepackage{adjustbox} % keeps long research titles inside the original title panel
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc,arrows.meta,shapes.geometric}
+\usepackage{ragged2e}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+% ---------- UNISA/CEMS palette ----------
+\definecolor{UnisaBlue}{RGB}{0,137,207}
+\definecolor{UnisaDark}{RGB}{0,82,155}
+\definecolor{UnisaMid}{RGB}{0,112,184}
+\definecolor{UnisaSky}{RGB}{87,177,218}
+\definecolor{UnisaLight}{RGB}{230,245,252}
+\definecolor{UnisaGrey}{RGB}{90,100,110}
+\definecolor{UnisaPaleGrey}{RGB}{245,247,249}
+\definecolor{CEMSOrange}{RGB}{245,126,32}
+\definecolor{SuccessGreen}{RGB}{57,140,84}
+\definecolor{AlertRed}{RGB}{186,55,55}
+
+% ---------- Animation / transition settings ----------
+% Beamer animations are implemented as overlay reveals (<1->, <2->, etc.).
+% PDF transitions are supported by Adobe Acrobat/Reader and selected viewers.
+
+\newif\ifDSCTransitions
+\DSCTransitionstrue
+\newcommand{\dscfade}{\ifDSCTransitions\transfade[duration=0.35]\fi}
+\newcommand{\dscwipe}{\ifDSCTransitions\transwipe[direction=0]\fi}
+\newcommand{\dscdissolve}{\ifDSCTransitions\transdissolve\fi}
+
+% ---------- General Beamer settings ----------
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=1.05cm,text margin right=0.75cm}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=UnisaDark}
+\setbeamercolor{frametitle}{fg=UnisaDark,bg=white}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamerfont{title}{series=\bfseries,size=\LARGE}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{section in toc}{size=\large}
+\setbeamercolor{block title}{fg=white,bg=UnisaDark}
+\setbeamercolor{block body}{fg=black,bg=UnisaLight}
+\setbeamercolor{alertblock title}{fg=white,bg=CEMSOrange}
+\setbeamercolor{alertblock body}{fg=black,bg=UnisaPaleGrey}
+
+% ---------- Compact item styles ----------
+\setbeamertemplate{itemize item}{\color{UnisaBlue}\raise0.15ex\hbox{\rule{0.55ex}{0.55ex}}}
+\setbeamertemplate{itemize subitem}{\color{CEMSOrange}\raise0.18ex\hbox{\rule{0.45ex}{0.45ex}}}
+\setlength{\leftmargini}{1.2em}
+
+% ---------- Frame title: number tab + section label ----------
+\setbeamertemplate{frametitle}{
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.88cm,dp=0.16cm,leftskip=1.25cm,rightskip=0.55cm]{frametitle}
+    \insertframetitle
+  \end{beamercolorbox}
+  \begin{tikzpicture}[remember picture,overlay]
+    % Left page-number tab inspired by the supplied quantitative research deck
+    \fill[UnisaDark]
+      (current page.north west)
+      -- ([xshift=0.78cm]current page.north west)
+      -- ([xshift=1.02cm,yshift=-0.44cm]current page.north west)
+      -- ([xshift=0.78cm,yshift=-0.88cm]current page.north west)
+      -- ([yshift=-0.88cm]current page.north west) -- cycle;
+    \node[white,font=\bfseries\small]
+      at ([xshift=0.48cm,yshift=-0.44cm]current page.north west) {\insertframenumber};
+
+    % Section label
+    \node[anchor=north east,text=UnisaGrey,font=\scriptsize\bfseries]
+      at ([xshift=-0.45cm,yshift=-0.18cm]current page.north east) {\insertsectionhead};
+
+    % Thin accent rule
+    \draw[UnisaBlue,line width=0.8pt]
+      ([xshift=1.22cm,yshift=-0.96cm]current page.north west)
+      -- ([xshift=-0.55cm,yshift=-0.96cm]current page.north east);
+  \end{tikzpicture}
+}
+
+% ---------- Footer with progress bar ----------
+\setbeamertemplate{footline}{
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[UnisaPaleGrey]
+      (current page.south west) rectangle ([yshift=0.48cm]current page.south east);
+
+    % Progress base and progress
+    \fill[UnisaSky!35]
+      ([yshift=0.48cm]current page.south west)
+      rectangle ([yshift=0.53cm]current page.south east);
+    \pgfmathsetmacro{\ProgressRatio}{\insertframenumber/\inserttotalframenumber}
+    \fill[UnisaBlue]
+      ([yshift=0.48cm]current page.south west)
+      rectangle ([xshift=\ProgressRatio\paperwidth,yshift=0.53cm]current page.south west);
+
+    \node[anchor=west,font=\scriptsize,text=UnisaGrey]
+      at ([xshift=0.45cm,yshift=0.22cm]current page.south west)
+      {DSC4830 Final Research Project};
+
+    \node[anchor=east,font=\scriptsize,text=UnisaGrey]
+      at ([xshift=-3.55cm,yshift=0.22cm]current page.south east)
+      {\insertshortauthor};
+
+    \node[anchor=east]
+      at ([xshift=-0.35cm,yshift=0.24cm]current page.south east)
+      {\includegraphics[height=0.34cm]{Unisa_CEMS_Logo.jpg}};
+  \end{tikzpicture}
+  \vspace{0.48cm}
+}
+
+% ---------- Plain-frame helper ----------
+\newcommand{\plainbackground}[1]{%
+  \usebackgroundtemplate{\includegraphics[width=\paperwidth,height=\paperheight]{#1}}%
+}
+
+% ---------- Reusable visual macros ----------
+\newcommand{\keymessage}[1]{%
+  \begin{beamercolorbox}[rounded=true,sep=0.65em,wd=\linewidth]{block body}
+  \color{UnisaDark}\bfseries #1
+  \end{beamercolorbox}
+}
+
+\newcommand{\placeholderfigure}[1]{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+  \draw[rounded corners=2pt,draw=UnisaSky,line width=1.1pt,fill=UnisaLight]
+    (0,0) rectangle (10.3,4.15);
+  \draw[UnisaSky!65,line width=0.9pt] (0.35,0.45) -- (2.6,2.30) -- (4.05,1.25) -- (6.05,3.15) -- (8.1,2.15) -- (9.9,3.55);
+  \node[text=UnisaGrey,font=\bfseries] at (5.15,2.0) {Insert figure / chart here};
+  \node[text=UnisaGrey,font=\scriptsize,align=center,text width=8.8cm] at (5.15,0.62) {#1};
+\end{tikzpicture}}%
+}
+
+\newcommand{\metriccard}[3]{%
+\begin{beamercolorbox}[rounded=true,sep=0.55em,wd=\linewidth]{block body}
+{\scriptsize\color{UnisaGrey}#1}\par
+{\Large\bfseries\color{UnisaDark}#2}\par
+{\scriptsize #3}
+\end{beamercolorbox}
+}
+
+
+% ---------- Metadata: REPLACE THESE ----------
+\title[Short Project Title]{[FULL RESEARCH PROJECT TITLE]}
+\subtitle{DSC4830: Oral Presentation}
+\author[Student Surname]{[Student Name and Surname]}
+\institute{
+  University of South Africa (UNISA)\\
+  Department of Decision Sciences, CEMS\\[0.15cm]
+  \textbf{Student number:} [XXXXXXXX] \quad
+  \textbf{Supervisor:} [Title, Initials and Surname]
+}
+\date{[Oral Examination Date]}
+
+\begin{document}
+
+% To disable PDF transitions while retaining all overlay animations, use:
+% \DSCTransitionsfalse
+
+% ============================================================
+% TITLE SLIDE
+% ============================================================
+{
+\plainbackground{Unisa_Front_Page.png}
+\begin{frame}[plain]
+\dscfade
+\begin{tikzpicture}[remember picture,overlay]
+  % translucent title panel
+  \fill[white,opacity=0.8,rounded corners=5pt]
+    ([xshift=0.75cm,yshift=-1.25cm]current page.north west)
+    rectangle ([xshift=-4.0cm,yshift=-7.0cm]current page.north east);
+
+  \node[anchor=north west,text=UnisaDark,text width=12.0cm,align=left]
+    at ([xshift=1.15cm,yshift=-1.65cm]current page.north west)
+    {\begin{adjustbox}{max width=12.0cm,max totalheight=1.70cm}
+      \parbox{15.0cm}{\fontsize{22}{25}\selectfont\bfseries [Provide a Detailed but Concise Title that Captures the Essence of the Final Research Project]}
+     \end{adjustbox}};
+
+  \node[anchor=north west,text=UnisaGrey,text width=10.2cm,align=left]
+    at ([xshift=1.15cm,yshift=-3.75cm]current page.north west)
+    {\large DSC4830 Final Research Project};
+
+  \node[anchor=north west,text=black,text width=10.2cm,align=left]
+    at ([xshift=1.15cm,yshift=-4.55cm]current page.north west)
+    {\small
+    \textbf{Student:} [Name and Surname] \hspace{0.4cm}
+    \textbf{Student no.:} [xxxx xxx x]\\[0.18cm]
+    \textbf{Supervisor:} [Title, Initials and Surname]\\[0.18cm]
+    \textbf{Qualification:} [Qualification Name] \quad
+    \textbf{Date:} [Date]};
+\end{tikzpicture}
+\end{frame}
+}
+\usebackgroundtemplate{}
+
+% ============================================================
+\section{Overview}
+% ============================================================
+
+\begin{frame}{Presentation Roadmap}
+\dscfade
+\begin{columns}[T,onlytextwidth]
+\column{0.58\textwidth}
+\vspace{0.2cm}
+\begin{enumerate}
+  \item<1-> \textbf{Background, motivation and research problem}
+  \item<2-> \textbf{Research questions and objectives}
+  \item<3-> Literature / theoretical or conceptual framework
+  \item<4-> Data and methodology
+  \item<5-> Empirical results and validation
+  \item<6-> Discussion and contribution
+  \item<7-> Conclusion, recommendations and limitations
+\end{enumerate}
+
+
+
+\column{0.38\textwidth}
+\begin{tikzpicture}[scale=0.92]
+  \draw[UnisaSky,line width=1.3pt] (0,0.33)--(0,4.97);
+  \foreach \y/\n/\lab in {
+    5.2/1/Problem,
+    4.35/2/Questions,
+    3.5/3/Framework,
+    2.65/4/Method,
+    1.8/5/Results,
+    0.95/6/Contribution,
+    0.1/7/Conclusion}{
+    \only<\n->{
+      \fill[UnisaBlue] (0,\y) circle (0.23);
+      \node[white,font=\bfseries\scriptsize] at (0,\y) {\n};
+      \node[anchor=west,font=\small,text=UnisaGrey] at (0.42,\y) {\lab};
+    }
+  }
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+
+% ============================================================
+\section{Research Problem}
+% ============================================================
+
+\begin{frame}{Background and Motivation}
+\dscwipe
+\begin{columns}[T,onlytextwidth]
+\column{0.54\textwidth}
+\begin{itemize}
+  \item<1-> \textit{Briefly introduce the research area and why it matters.}
+  \item<2-> \textit{State the practical, theoretical or empirical motivation.}
+  \item<3-> \textit{Provide only the context needed to understand the research problem.}
+\end{itemize}
+
+\vspace{0.25cm}
+\only<4->{
+\begin{alertblock}{Presentation principle}
+Do not reproduce the dissertation introduction. Use this slide to establish \textbf{why the study is worth doing}.
+\end{alertblock}}
+
+\column{0.42\textwidth}
+\only<2->{\placeholderfigure{Use one meaningful figure, statistic, market pattern, conceptual illustration or motivating fact.}}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Research Problem and Gap}
+\dscfade
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+\only<1->{\begin{block}{What is known?}
+[Summarise the established knowledge or current approach in 2--3 concise points.]
+\end{block}}
+
+\only<2->{\begin{block}{What is missing?}
+[Identify the precise limitation, unresolved issue, inconsistency or gap.]
+\end{block}}
+
+\column{0.47\textwidth}
+\only<3->{\begin{alertblock}{Research problem}
+\centering
+\large
+[State the research problem in one clear, researchable sentence.]
+\end{alertblock}}
+
+\vspace{0.45cm}
+\only<4->{\keymessage{The research gap must lead naturally to your research questions and methodology.}}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Research Questions and Objectives}
+\dscfade
+\begin{columns}[T,onlytextwidth]
+\column{0.50\textwidth}
+\textbf{\color{UnisaDark}Research Questions}
+\begin{enumerate}
+  \item<1-> \textit{Research question 1}
+  \item<2-> \textit{Research question 2}
+  \item<3-> \textit{Research question 3}
+\end{enumerate}
+
+\column{0.46\textwidth}
+\textbf{\color{UnisaDark}Research Objectives}
+\begin{enumerate}
+  \item<1-> \textit{Objective aligned with RQ1}
+  \item<2-> \textit{Objective aligned with RQ2}
+  \item<3-> \textit{Objective aligned with RQ3}
+\end{enumerate}
+\end{columns}
+
+\vspace{0.45cm}
+\only<4->{\begin{beamercolorbox}[rounded=true,sep=0.6em,wd=\linewidth]{block body}
+\textbf{\color{CEMSOrange}Alignment check:}
+Every research question should be addressed by a corresponding method and answered by a reported result.
+\end{beamercolorbox}}
+\end{frame}
+
+% ============================================================
+\section{Framework}
+% ============================================================
+
+\begin{frame}{Literature and Theoretical Framework}
+\dscdissolve
+\begin{columns}[T,onlytextwidth]
+\column{0.54\textwidth}
+\textbf{\color{UnisaDark}Key literature}
+\begin{itemize}
+  \item<1-> \textit{Theory / model / study 1: key insight}
+  \item<2-> \textit{Theory / model / study 2: key insight}
+  \item<3-> \textit{Theory / model / study 3: key insight}
+\end{itemize}
+
+\vspace{0.25cm}
+\textbf{\color{UnisaDark}What your study adds}
+\begin{itemize}
+  \item<4-> \textit{Extension / comparison / application / methodological contribution}
+\end{itemize}
+
+\column{0.42\textwidth}
+\begin{tikzpicture}[node distance=0.75cm]
+\tikzstyle{box}=[rounded corners=3pt,draw=UnisaSky,fill=UnisaLight,
+                 minimum width=4.2cm,minimum height=0.85cm,
+                 align=center,font=\small]
+\node<1->[box] (a) {[Input / Theory]};
+\node<2->[box,below=of a] (b) {[Mechanism / Model]};
+\node<3->[box,below=of b] (c) {[Empirical Test]};
+\node<4->[box,below=of c] (d) {[Outcome / Contribution]};
+\draw<2->[-{Latex[length=2mm]},UnisaBlue,thick] (a)--(b);
+\draw<3->[-{Latex[length=2mm]},UnisaBlue,thick] (b)--(c);
+\draw<4->[-{Latex[length=2mm]},UnisaBlue,thick] (c)--(d);
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+% ============================================================
+\section{Data and Methodology}
+% ============================================================
+
+\begin{frame}{Data, Sample and Variables}
+\dscfade
+\begin{columns}[T,onlytextwidth]
+\column{0.58\textwidth}
+\begin{table}
+\centering
+\scriptsize
+\begin{tabularx}{\linewidth}{>{\bfseries}l X}
+\toprule
+Data source & [IRESS / Refinitiv / other] \\
+Sample period & [Start date -- End date] \\
+Frequency & [Daily / weekly / monthly / intraday] \\
+Sample / universe & [Assets, firms, indices, observations] \\
+Main response variable & [Definition] \\
+Main explanatory variables & [Definitions] \\
+Software & [Python / R / MATLAB / other] \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\column{0.38\textwidth}
+\only<2->{\begin{block}{Data preparation}
+\begin{itemize}
+  \item \textit{Missing values}
+  \item \textit{Transformations}
+  \item \textit{Outliers / filtering}
+  \item \textit{Train-test split, if applicable}
+\end{itemize}
+\end{block}}
+
+\only<3->{\begin{alertblock}{Reproducibility}
+State enough detail for the panel to understand exactly how the empirical sample was constructed.
+\end{alertblock}}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Methodology: Research Workflow}
+\dscwipe
+\centering
+\begin{tikzpicture}[
+  node distance=0.62cm and 0.45cm,
+  every node/.style={font=\small},
+  flowbox/.style={rounded corners=3pt,draw=UnisaSky,fill=UnisaLight,
+               minimum width=2.35cm,minimum height=1.00cm,
+               align=center},
+  arrow/.style={-{Latex[length=2.1mm]},thick,UnisaBlue}
+]
+\node<1->[flowbox] (s1) {1. Data\\preparation};
+\node<2->[flowbox,right=of s1] (s2) {2. Model /\\estimation};
+\node<3->[flowbox,right=of s2] (s3) {3. Validation /\\diagnostics};
+\node<4->[flowbox,right=of s3] (s4) {4. Comparison /\\benchmark};
+\node<5->[flowbox,right=of s4] (s5) {5. Interpretation\\and conclusion};
+
+\draw<2->[arrow] (s1)--(s2);
+\draw<3->[arrow] (s2)--(s3);
+\draw<4->[arrow] (s3)--(s4);
+\draw<5->[arrow] (s4)--(s5);
+\end{tikzpicture}
+
+\vspace{0.6cm}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\only<6->{\begin{block}{Why this method?}
+[Briefly justify why the selected method is appropriate for the research question.]
+\end{block}}
+
+\column{0.48\textwidth}
+\only<6->{\begin{block}{Benchmark / alternatives}
+[State the comparator, benchmark model, robustness check or competing specification.]
+\end{block}}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Model / Estimation Framework}
+\dscfade
+\begin{columns}[T,onlytextwidth]
+\column{0.58\textwidth}
+\textbf{\color{UnisaDark}Core model}
+\only<1->{\begin{equation*}
+  y_t = f(\mathbf{x}_t;\boldsymbol{\theta})+\varepsilon_t
+\end{equation*}}
+
+\only<2->{\begin{equation*}
+  \widehat{\boldsymbol{\theta}}
+  = \arg\min_{\boldsymbol{\theta}}
+  \mathcal{L}\!\left(\boldsymbol{\theta};\mathcal{D}_{\mathrm{train}}\right).
+\end{equation*}}
+
+\begin{itemize}
+  \item<3-> \textit{Replace with the actual model, optimisation problem, algorithm or estimator.}
+  \item<4-> \textit{Define the key parameters and assumptions only.}
+\end{itemize}
+
+\column{0.38\textwidth}
+\only<3->{\begin{block}{Key assumptions}
+\begin{enumerate}
+  \item<3-> \textit{Assumption 1}
+  \item<4-> \textit{Assumption 2}
+  \item<5-> \textit{Assumption 3}
+\end{enumerate}
+\end{block}}
+
+\only<6->{\begin{alertblock}{Oral presentation}
+Explain the model; do not display several pages of derivations.
+\end{alertblock}}
+\end{columns}
+\end{frame}
+
+% ============================================================
+\section{Results and Discussion}
+% ============================================================
+
+\begin{frame}{Key Results I: Main Finding}
+\dscdissolve
+\begin{columns}[T,onlytextwidth]
+\column{0.31\textwidth}
+\only<1->{\metriccard{Primary estimate}{[0.000]}{[What this number means]}}
+
+\vspace{0.22cm}
+\only<2->{\metriccard{Performance / fit}{[00.0\%]}{[Metric and interpretation]}}
+
+\vspace{0.22cm}
+\only<3->{\metriccard{Benchmark difference}{[+0.00]}{[Economic / practical meaning]}}
+
+\column{0.65\textwidth}
+\only<1->{\placeholderfigure{Show the single most important visual result. Use readable labels and explain the message, not every point.}}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Key Results II: Model / Benchmark Comparison}
+\dscfade
+\begin{table}
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Model / Method} &
+\textbf{Metric 1} &
+\textbf{Metric 2} &
+\textbf{Metric 3} &
+\textbf{Rank} \\
+\midrule
+Benchmark A & -- & -- & -- & -- \\
+Benchmark B & -- & -- & -- & -- \\
+\rowcolor{UnisaLight}
+\textbf{Proposed / preferred model} & \textbf{--} & \textbf{--} & \textbf{--} & \textbf{--} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.45cm}
+\only<2->{\begin{alertblock}{Interpretation}
+[State the substantive conclusion from the comparison. Explain whether the improvement is statistically, economically or practically meaningful.]
+\end{alertblock}}
+\end{frame}
+
+\begin{frame}{Robustness, Validation and Diagnostics}
+\dscfade
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\only<1->{\begin{block}{Validation performed}
+\begin{itemize}
+  \item \textit{Out-of-sample / cross-validation}
+  \item \textit{Sensitivity analysis}
+  \item \textit{Alternative specification}
+  \item \textit{Residual / model diagnostics}
+\end{itemize}
+\end{block}}
+
+\column{0.48\textwidth}
+\only<2->{\begin{block}{What remained stable?}
+\begin{itemize}
+  \item \textit{Finding 1}
+  \item \textit{Finding 2}
+  \item \textit{Finding 3}
+\end{itemize}
+\end{block}}
+\end{columns}
+
+\vspace{0.38cm}
+\only<3->{\keymessage{A strong result is not only statistically impressive; it should also be robust to reasonable modelling choices.}}
+\end{frame}
+
+\begin{frame}{Discussion and Contribution}
+\dscwipe
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+\textbf{\color{UnisaDark}How do the findings answer the research questions?}
+\begin{enumerate}
+  \item<1-> \textit{Answer to RQ1}
+  \item<2-> \textit{Answer to RQ2}
+  \item<3-> \textit{Answer to RQ3}
+\end{enumerate}
+
+\column{0.47\textwidth}
+\textbf{\color{UnisaDark}Contribution}
+\begin{itemize}
+  \item<1-> \textbf{Theoretical:} [if applicable]
+  \item<2-> \textbf{Methodological:} [if applicable]
+  \item<3-> \textbf{Empirical:} [if applicable]
+  \item<4-> \textbf{Practical:} [if applicable]
+\end{itemize}
+\end{columns}
+
+\vspace{0.4cm}
+\only<5->{\begin{beamercolorbox}[rounded=true,sep=0.65em,wd=\linewidth]{block body}
+\textbf{\color{CEMSOrange}Key message:}
+[In one sentence, state what a reader should remember from your research.]
+\end{beamercolorbox}}
+\end{frame}
+
+% ============================================================
+\section{Conclusion}
+% ============================================================
+
+\begin{frame}{Conclusion and Recommendations}
+\dscfade
+\begin{columns}[T,onlytextwidth]
+\column{0.32\textwidth}
+\only<1->{\begin{beamercolorbox}[rounded=true,sep=0.65em,wd=\linewidth]{block body}
+\centering
+\textbf{\color{UnisaDark}1. Main finding}\\[0.2cm]
+[One sentence]
+\end{beamercolorbox}}
+
+\column{0.32\textwidth}
+\only<2->{\begin{beamercolorbox}[rounded=true,sep=0.65em,wd=\linewidth]{block body}
+\centering
+\textbf{\color{UnisaDark}2. Contribution}\\[0.2cm]
+[One sentence]
+\end{beamercolorbox}}
+
+\column{0.32\textwidth}
+\only<3->{\begin{beamercolorbox}[rounded=true,sep=0.65em,wd=\linewidth]{block body}
+\centering
+\textbf{\color{UnisaDark}3. Recommendation}\\[0.2cm]
+[One sentence]
+\end{beamercolorbox}}
+\end{columns}
+
+\vspace{0.65cm}
+\only<4->{\keymessage{Conclude by answering the research problem directly. Do not introduce new results or literature.}}
+\end{frame}
+
+\begin{frame}{Limitations and Future Research}
+\dscfade
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\only<1->{\begin{block}{Limitations}
+\begin{itemize}
+  \item \textit{Data limitation}
+  \item \textit{Model / methodological limitation}
+  \item \textit{Scope / generalisability limitation}
+\end{itemize}
+\end{block}}
+
+\column{0.48\textwidth}
+\only<2->{\begin{block}{Future research}
+\begin{itemize}
+  \item \textit{Extension 1}
+  \item \textit{Extension 2}
+  \item \textit{Extension 3}
+\end{itemize}
+\end{block}}
+\end{columns}
+
+\vspace{0.45cm}
+\only<3->{\begin{alertblock}{Be specific}
+A limitation should explain what the study could not establish; future research should logically address that limitation or extend the contribution.
+\end{alertblock}}
+\end{frame}
+
+\begin{frame}{Selected References}
+\dscfade
+\small
+\begin{thebibliography}{99}
+\bibitem{ref1}
+[Author(s)] ([Year]).
+\newblock [Article / book title].
+\newblock \emph{[Journal / Publisher]}, [volume(issue)], [pages].
+
+\bibitem{ref2}
+[Author(s)] ([Year]).
+\newblock [Article / book title].
+\newblock \emph{[Journal / Publisher]}, [volume(issue)], [pages].
+
+\bibitem{ref3}
+[Author(s)] ([Year]).
+\newblock [Article / book title].
+\newblock \emph{[Journal / Publisher]}, [volume(issue)], [pages].
+\end{thebibliography}
+
+\vfill
+{\scriptsize\color{UnisaGrey}
+Include only the references cited directly in the oral presentation. The full reference list remains in the research project.}
+\end{frame}
+
+% ============================================================
+% OPTIONAL APPENDIX
+% Use appendix slides only for material that may be requested
+% during questions: extra tables, derivations, diagnostics, etc.
+% ============================================================
+\appendix
+\section{Appendix}
+
+\begin{frame}{Appendix: Additional Results (Optional)}
+\dscfade
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\only<1->{\placeholderfigure{Optional robustness chart / additional diagnostic.}}
+\column{0.48\textwidth}
+\only<2->{\begin{block}{Why keep appendix slides?}
+Use them to answer panel questions without overcrowding the main presentation.
+\end{block}}
+\begin{itemize}
+  \item<3-> Additional tables
+  \item<4-> Parameter estimates
+  \item<5-> Derivations
+  \item<6-> Sensitivity checks
+  \item<7-> Supplementary diagnostics
+\end{itemize}
+\end{columns}
+\end{frame}
+
+
+% ============================================================
+% QUESTIONS / CLOSING SLIDE
+% ============================================================
+{
+\plainbackground{Unisa_Front_Page.png}
+
+\begin{frame}[plain]
+\dscfade
+
+\begin{tikzpicture}[remember picture,overlay]
+
+  % ----------------------------------------------------------
+  % Soft blue overlay over the UNISA background
+  % ----------------------------------------------------------
+  \fill[UnisaDark,opacity=0.25]
+    (current page.south west)
+    rectangle
+    (current page.north east);
+
+  % ----------------------------------------------------------
+  % Subtle shadow behind the central panel
+  % ----------------------------------------------------------
+  \fill[black,opacity=0.12,rounded corners=8pt]
+    ([xshift=-5.25cm,yshift=-2.15cm]current page.center)
+    rectangle
+    ([xshift=5.35cm,yshift=2.05cm]current page.center);
+
+  % ----------------------------------------------------------
+  % Main white panel
+  % ----------------------------------------------------------
+  \fill[white,opacity=0.90,rounded corners=8pt]
+    ([xshift=-5.35cm,yshift=-2.05cm]current page.center)
+    rectangle
+    ([xshift=5.25cm,yshift=2.15cm]current page.center);
+
+  % ----------------------------------------------------------
+  % Small accent line
+  % ----------------------------------------------------------
+  \draw[UnisaBlue,line width=2.5pt]
+    ([xshift=-3.5cm,yshift=1.15cm]current page.center)
+    --
+    ([xshift=3.5cm,yshift=1.15cm]current page.center);
+
+  % ----------------------------------------------------------
+  % Thank-you message
+  % ----------------------------------------------------------
+  \node[
+    text=UnisaDark,
+    font=\fontsize{28}{38}\selectfont\bfseries
+  ]
+    at ([yshift=0.45cm]current page.center)
+    {Thank You!};
+
+  % ----------------------------------------------------------
+  % Questions message
+  % ----------------------------------------------------------
+  \node[
+    text=UnisaGrey,
+    font=\fontsize{18}{26}\selectfont\bfseries
+  ]
+    at ([yshift=-0.55cm]current page.center)
+    {Questions \& Discussion};
+
+  % ----------------------------------------------------------
+  % Bottom accent line
+  % ----------------------------------------------------------
+  \draw[UnisaBlue,line width=2.5pt]
+    ([xshift=-3.50cm,yshift=-1.25cm]current page.center)
+    --
+    ([xshift=3.50cm,yshift=-1.25cm]current page.center);
+
+\end{tikzpicture}
+
+\end{frame}
+}
+
+\usebackgroundtemplate{}
+
+
+\end{document}
